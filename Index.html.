@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA Mobile</title>
+<style>
+body{margin:0;background:#111;color:white;font-family:Arial}
+canvas{width:100vw;height:100vh;display:block}
+#ui{position:fixed;top:10px;left:10px;background:#0009;padding:12px;border-radius:10px}
+#controls{position:fixed;bottom:20px;left:0;right:0;display:flex;justify-content:space-around}
+button{font-size:22px;padding:18px;border:0;border-radius:15px}
+</style>
+</head>
+<body>
+<div id="ui">VICE CITY<br>Cash: $<span id="cash">0</span></div>
+<canvas id="c"></canvas>
+<div id="controls">
+<button onclick="move(0,-1)">⬆️</button>
+<button onclick="move(-1,0)">⬅️</button>
+<button onclick="move(1,0)">➡️</button>
+<button onclick="move(0,1)">⬇️</button>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let px=200,py=200,cash=0;
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();onresize=resize;
+function move(a,b){px+=a*25;py+=b*25;draw()}
+function draw(){
+x.fillStyle='#444';x.fillRect(0,0,c.width,c.height);
+x.fillStyle='#777';x.fillRect(0,100,c.width,100);x.fillRect(100,0,100,c.height);
+for(let i=0;i<10;i++){
+x.fillStyle=['#a88','#b99','#988'][i%3];
+x.fillRect(i*160+220,20,90,70);
+x.fillRect(i*160+220,240,90,70);
+}
+x.fillStyle='#39d';x.fillRect(px,py,25,35);
+x.fillStyle='#fff';x.fillRect(px+5,py+5,15,8);
+x.fillStyle='#ffd700';x.fillRect(350,180,25,25);
+if(Math.abs(px-350)<30&&Math.abs(py-180)<30){
+cash+=100;px=100;py=100;
+document.getElementById('cash').textContent=cash;
+}
+}
+draw();
+</script>
+</body>
+</html>
